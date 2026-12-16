@@ -1,0 +1,7 @@
+.git
+node_modules
+build
+.svelte-kit
+.vscode
+# the resume is served from the server, never baked into the image
+*.pdf
