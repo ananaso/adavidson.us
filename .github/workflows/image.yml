@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# one run at a time for each branch, so an older build cannot finish last and take over the :main tag
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-24.04-arm # native build for the server's processor
