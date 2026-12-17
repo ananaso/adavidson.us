@@ -17,5 +17,7 @@
 	{onclick}
 	style={navbar
 		? "color: var(--color-base-content); text-decoration: none"
-		: ""}>{@render children?.()}</a
+		: ""}
 >
+	{@render children?.()}
+</a>
