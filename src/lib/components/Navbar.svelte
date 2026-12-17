@@ -28,9 +28,9 @@
 		<input id="nav-drawer" type="checkbox" class="drawer-toggle" />
 		<div class="drawer-content flex flex-col items-center justify-center">
 			<div class="flex w-full flex-row items-center justify-between p-2">
-				<label for="nav-drawer" class="btn btn-primary drawer-button lg:hidden"
-					><Menu /></label
-				>
+				<label for="nav-drawer" class="btn btn-primary drawer-button lg:hidden">
+					<Menu />
+				</label>
 				<div class="flex w-full flex-row justify-end">
 					<ThemeController />
 				</div>
