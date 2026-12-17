@@ -1,4 +1,8 @@
-# create-svelte
+# adavidson.us
+
+Merging to `main` deploys the site: see [deploy/README.md](deploy/README.md).
+
+## create-svelte
 
 Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/main/packages/create-svelte).
 

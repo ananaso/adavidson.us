@@ -1,0 +1,36 @@
+# The Caddyfile inside the image. The server's own Caddy terminates TLS and proxies to this one.
+{
+	admin off
+	auto_https off
+	persist_config off
+}
+
+:8080 {
+	encode zstd gzip
+
+	# The built site first: the exact path, then with ".html" (prerendered pages are books.html and so on), then a
+	# folder's index.html (the home page)
+	@site file {
+		root /srv/site
+		try_files {path} {path}.html {path}index.html
+	}
+	handle @site {
+		root * /srv/site
+		# Files under /_app/immutable have a hash of their contents in the name, so a browser may keep them for good.
+		# Everything else keeps its name across builds, so the browser checks for a newer one each time.
+		@immutable path /_app/immutable/*
+		header @immutable Cache-Control "public, max-age=31536000, immutable"
+		@mutable not path /_app/immutable/*
+		header @mutable Cache-Control no-cache
+		rewrite * {file_match.relative}
+		file_server {
+			precompressed br gzip
+		}
+	}
+
+	# Then files the server adds that are not in the repository, such as the resume (deploy/README.md)
+	handle {
+		root * /srv/extra
+		file_server
+	}
+}

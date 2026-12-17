@@ -21,9 +21,17 @@ export default defineConfig({
 				pages: "build",
 				assets: "build",
 				fallback: undefined,
-				precompress: false,
+				precompress: true,
 				strict: true,
 			}),
+
+			prerender: {
+				handleHttpError: ({ path, message }) => {
+					// the resume is not in the repository: the server adds it (see deploy/README.md)
+					if (path === "/resume_adavidson.pdf") return
+					throw new Error(message)
+				},
+			},
 
 			csp: {
 				directives: { "script-src": ["self"] },

@@ -1,0 +1,37 @@
+[Unit]
+Description=adavidson.us website
+
+[Container]
+Image=ghcr.io/ananaso/adavidson.us:main
+ContainerName=adavidson-site
+# loopback only: the server's Caddy is the single way in, and terminates TLS
+PublishPort=127.0.0.1:8720:8080
+# files served beside the site that are not in the repository, such as the resume (README step 3)
+Volume=/srv/adavidson.us-extra:/srv/extra:ro,z
+
+# least privilege: its own user namespace, nothing writable but a small /tmp
+UserNS=auto
+DropCapability=all
+NoNewPrivileges=true
+ReadOnly=true
+Tmpfs=/tmp:size=16m
+PidsLimit=64
+
+# the image is public: no sign-in needed to pull it
+AutoUpdate=registry
+
+# "started" means "healthy", so an update that fails this is rolled back
+HealthCmd=wget -q -O /dev/null http://127.0.0.1:8080/
+HealthInterval=30s
+HealthRetries=3
+HealthOnFailure=kill
+Notify=healthy
+
+[Service]
+Restart=always
+# a ceiling, well above what it uses (check with `sudo podman stats --no-stream adavidson-site`)
+MemoryMax=128M
+TimeoutStartSec=300
+
+[Install]
+WantedBy=multi-user.target

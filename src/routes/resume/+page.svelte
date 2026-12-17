@@ -1,5 +1,4 @@
 <script>
-	import { asset } from "$app/paths"
 	import TimelineItem from "#lib/components/TimelineItem.svelte"
 	import { Download, ScrollText } from "@lucide/svelte"
 </script>
@@ -9,16 +8,20 @@
 	<meta name="description" content="A brief history of my work experience" />
 </svelte:head>
 
+<!-- not in the repository: the server adds it, outside the build (see deploy/README.md). A download, not a page,
+     so resolve() does not apply. -->
+<!-- eslint-disable svelte/no-navigation-without-resolve -->
 <a
 	role="button"
 	class="btn w-fit md:self-center"
-	href={asset("resume_adavidson.pdf")}
+	href="/resume_adavidson.pdf"
 	download="resume_adavidson.pdf"
 >
 	<ScrollText />
 	Resume
 	<Download class="text-info h-4 w-4" />
 </a>
+<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <ul
 	class="timeline timeline-vertical timeline-snap-icon max-md:timeline-compact"
