@@ -1,9 +1,10 @@
 <script lang="ts">
 	import SunIcon from "#lib/components/icons/SunIcon.svelte"
 	import MoonIcon from "#lib/components/icons/MoonIcon.svelte"
-	import { theme, toggleTheme } from "#lib/util/themeStore.js"
+	import { theme, toggleTheme, initTheme } from "#lib/util/themeStore.js"
 	import { onMount } from "svelte"
 
+	// keep in sync with the daisyUI theme list in styles.css and app.html
 	const lightTheme = "autumn"
 	const darkTheme = "sunset"
 
@@ -12,9 +13,11 @@
 	}
 
 	onMount(() => {
-		theme.subscribe((value) => {
+		const unsubscribe = theme.subscribe((value) => {
 			document.documentElement.setAttribute("data-theme", themeTranslate(value))
 		})
+		initTheme()
+		return unsubscribe
 	})
 </script>
 

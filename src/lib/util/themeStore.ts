@@ -1,6 +1,11 @@
 import { writable } from "svelte/store"
 
-export const theme = writable(getInitialTheme())
+export const theme = writable<"light" | "dark">("light")
+
+// call on the client after hydration so SSR and first client render match
+export function initTheme() {
+	theme.set(getInitialTheme())
+}
 
 export function toggleTheme() {
 	theme.update((current) => {
@@ -13,10 +18,10 @@ export function toggleTheme() {
 	})
 }
 
-function getInitialTheme() {
+function getInitialTheme(): "light" | "dark" {
 	if (typeof localStorage !== "undefined") {
 		const storedTheme = localStorage.getItem("theme")
-		if (storedTheme) {
+		if (storedTheme === "light" || storedTheme === "dark") {
 			return storedTheme
 		}
 	}
