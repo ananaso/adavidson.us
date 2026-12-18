@@ -36,7 +36,7 @@
 		<div class="text-primary text-lg font-bold">{title}</div>
 		<div
 			class={cn(
-				"text-md divider text-secondary mt-1 mb-2 font-semibold",
+				"divider text-secondary mt-1 mb-2 text-base font-semibold",
 				hangLeft ? "max-md:divider-start md:divider-end" : "divider-start",
 			)}
 		>

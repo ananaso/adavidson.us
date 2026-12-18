@@ -3,7 +3,14 @@ import { writable } from "svelte/store"
 export const theme = writable(getInitialTheme())
 
 export function toggleTheme() {
-	theme.update((current) => (current === "light" ? "dark" : "light"))
+	theme.update((current) => {
+		const next = current === "light" ? "dark" : "light"
+		// only persist an explicit choice, so the OS preference keeps applying until then
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", next)
+		}
+		return next
+	})
 }
 
 function getInitialTheme() {
@@ -14,11 +21,12 @@ function getInitialTheme() {
 		}
 	}
 
+	if (
+		typeof window !== "undefined" &&
+		window.matchMedia("(prefers-color-scheme: dark)").matches
+	) {
+		return "dark"
+	}
+
 	return "light"
 }
-
-theme.subscribe((value) => {
-	if (typeof localStorage !== "undefined") {
-		localStorage.setItem("theme", value)
-	}
-})

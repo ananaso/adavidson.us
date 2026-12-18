@@ -4,7 +4,7 @@
 	import { theme, toggleTheme } from "#lib/util/themeStore.js"
 	import { onMount } from "svelte"
 
-	const lightTheme = "retro"
+	const lightTheme = "autumn"
 	const darkTheme = "sunset"
 
 	function themeTranslate(genericName: string) {
@@ -23,6 +23,7 @@
 	<input
 		type="checkbox"
 		class="theme-controller"
+		aria-label="Toggle dark mode"
 		value={darkTheme}
 		checked={themeTranslate($theme) === darkTheme}
 		onclick={toggleTheme}
