@@ -34,9 +34,8 @@ export default defineConfig({
 			},
 
 			csp: {
-				directives: { "script-src": ["self"] },
-				// must be specified with either the `report-uri` or `report-to` directives, or both
-				reportOnly: { "script-src": ["self"], "report-uri": ["/"] },
+				// the site ships no scripts (see src/routes/+layout.ts), so allow none
+				directives: { "script-src": ["none"] },
 			},
 		}),
 	],

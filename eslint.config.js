@@ -43,7 +43,7 @@ export default defineConfig(
 		},
 	},
 	{
-		files: ["eslint.config.js", "tailwind.config.js"],
+		files: ["eslint.config.js"],
 		...ts.configs.disableTypeChecked,
 	},
 )

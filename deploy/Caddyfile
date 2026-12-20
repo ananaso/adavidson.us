@@ -8,6 +8,12 @@
 :8080 {
 	encode zstd gzip
 
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+	}
+
 	# The built site first: the exact path, then with ".html" (prerendered pages are books.html and so on), then a
 	# folder's index.html (the home page)
 	@site file {
@@ -32,5 +38,9 @@
 	handle {
 		root * /srv/extra
 		file_server
+	}
+
+	handle_errors {
+		respond "{err.status_code} {err.status_text}" {err.status_code}
 	}
 }

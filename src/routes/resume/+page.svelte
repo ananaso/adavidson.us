@@ -52,14 +52,14 @@
 	<TimelineItem
 		date="January 2022"
 		title="Full-stack Software Engineer"
-		company="Kobayashi Maru, Unites States Space Force"
+		company="Kobayashi Maru, United States Space Force"
 		description="As a member of KM's Section 31, developed and sustained two full-stack applications for 1200+ worldwide space command and control users."
 		tools="Kotlin, MySQL, React, Spring Boot, Typescript, Azure Kubernetes Services"
 	/>
 	<TimelineItem
 		date="November 2019"
 		title="Project Manager"
-		company="Unites States Air Force / Space Force"
+		company="United States Air Force / Space Force"
 		description="Led cross-functional team of eight to manage software projects related to the Advanced Extremely High Frequency satellite constellation."
 		hangLeft
 	/>
