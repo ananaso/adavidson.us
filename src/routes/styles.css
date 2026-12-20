@@ -3,9 +3,7 @@
 @import "@fontsource/fira-mono";
 @plugin "@tailwindcss/typography";
 @plugin "daisyui" {
-	themes:
-		autumn --default,
-		sunset --prefersdark;
+	themes: autumn --default;
 }
 
 a {

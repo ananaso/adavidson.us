@@ -3,18 +3,16 @@
 
 	interface Props {
 		url: string
-		onclick?: (() => void | undefined) | undefined
 		navbar?: boolean
 		children: Snippet
 	}
 
-	let { url, onclick = undefined, navbar = false, children }: Props = $props()
+	let { url, navbar = false, children }: Props = $props()
 </script>
 
 <a
 	href={url}
 	rel="external"
-	{onclick}
 	style={navbar
 		? "color: var(--color-base-content); text-decoration: none"
 		: ""}

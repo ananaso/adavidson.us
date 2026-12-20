@@ -12,15 +12,10 @@
 	} from "@lucide/svelte"
 
 	import { page } from "$app/state"
-	import ThemeController from "#lib/components/ThemeController.svelte"
 	import OutLink from "./OutLink.svelte"
 	import { resolve } from "$app/paths"
 
 	let { children }: { children: Snippet } = $props()
-
-	function onclick() {
-		document.getElementById("nav-drawer")?.click()
-	}
 </script>
 
 <header>
@@ -35,9 +30,6 @@
 				>
 					<Menu aria-hidden="true" />
 				</label>
-				<div class="flex w-full flex-row justify-end">
-					<ThemeController />
-				</div>
 			</div>
 			{@render children?.()}
 		</div>
@@ -47,37 +39,33 @@
 
 			<ul class="menu bg-base-200 text-base-content min-h-full w-fit p-4">
 				<li aria-current={page.url.pathname === "/" ? "page" : undefined}>
-					<a {onclick} href={resolve("/")}><House />Home</a>
+					<a href={resolve("/")}><House />Home</a>
 				</li>
 
 				<li aria-current={page.url.pathname === "/resume" ? "page" : undefined}>
-					<a {onclick} href={resolve("/resume")}><BriefcaseBusiness />Resume</a>
+					<a href={resolve("/resume")}><BriefcaseBusiness />Resume</a>
 				</li>
 
 				<li aria-current={page.url.pathname === "/books" ? "page" : undefined}>
-					<a {onclick} href={resolve("/books")}><BookBookmark />Books</a>
+					<a href={resolve("/books")}><BookBookmark />Books</a>
 				</li>
 
 				<li>
-					<OutLink {onclick} url="https://github.com/ananaso" navbar>
+					<OutLink url="https://github.com/ananaso" navbar>
 						<FolderGit />
 						GitHub
 						<ExternalLink class="text-info h-4 w-4" />
 					</OutLink>
 				</li>
 				<li>
-					<OutLink
-						{onclick}
-						url="https://www.linkedin.com/in/davidsonalden/"
-						navbar
-					>
+					<OutLink url="https://www.linkedin.com/in/davidsonalden/" navbar>
 						<SquareUser />
 						LinkedIn
 						<ExternalLink class="text-info h-4 w-4" />
 					</OutLink>
 				</li>
 				<li class="mt-auto">
-					<OutLink {onclick} url="https://jellyfin.adavidson.us" navbar>
+					<OutLink url="https://jellyfin.adavidson.us" navbar>
 						<Music />
 						Jellyfin
 						<ExternalLink class="text-info h-4 w-4" />
