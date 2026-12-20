@@ -6,9 +6,7 @@
 <section class="text-center">
 	<h1 class="text-4xl font-bold">Alden Davidson</h1>
 
-	<p class="text-lg">
-		Hello there, and welcome to my personal website!
-	</p>
+	<p class="text-lg">Hello there, and welcome to my personal website!</p>
 </section>
 
 <p>
