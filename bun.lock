@@ -7,7 +7,7 @@
       "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@fontsource/fira-mono": "^5.3.1",
-        "@lucide/svelte": "^1.93.0",
+        "@lucide/svelte": "^1.94.0",
         "@sveltejs/adapter-static": "^4.0.1",
         "@sveltejs/kit": "^3.5.3",
         "@sveltejs/load-config": "^0.2.4",
@@ -85,7 +85,7 @@
 
     "@keyv/serialize": ["@keyv/serialize@1.1.1", "", {}, "sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA=="],
 
-    "@lucide/svelte": ["@lucide/svelte@1.93.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-d/K7R6//kDaGUKm/SP4rr5tExkt+2NuFGev/wFeCoN77VfHCJIiXPm+IalDZwwG+MwiUHrBdgqsPV1XTgJdz+g=="],
+    "@lucide/svelte": ["@lucide/svelte@1.94.0", "", { "peerDependencies": { "svelte": "^5" } }, "sha512-mS8AiC38M0lZ25gve4k4Fyw9K5ATWZlcbTOSRoaXsxqXTcVH0Xkxek7Pdk84Kac3sl7FXQn1wK/ItvCFD4ufyg=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.163.0", "", {}, "sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w=="],
 
