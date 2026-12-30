@@ -6,7 +6,7 @@
       "name": "adavidson.us",
       "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@fontsource/fira-mono": "^5.3.1",
+        "@fontsource/fira-mono": "^6.0.0",
         "@lucide/svelte": "^1.96.0",
         "@sveltejs/adapter-static": "^4.0.2",
         "@sveltejs/kit": "^3.7.0",
@@ -57,7 +57,7 @@
 
     "@eslint/plugin-kit": ["@eslint/plugin-kit@0.7.3", "", { "dependencies": { "@eslint/core": "^1.2.1", "levn": "^0.4.1" } }, "sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q=="],
 
-    "@fontsource/fira-mono": ["@fontsource/fira-mono@5.3.1", "", {}, "sha512-RQ+cZ3Os9Qh7TQGZJbB8DWik5KaBOdD06IwY6W3SDcdfKL0gT0akCZ7Ly81xrq4O0Hl3Y9HMUXx+h4DwEAABEg=="],
+    "@fontsource/fira-mono": ["@fontsource/fira-mono@6.0.0", "", {}, "sha512-7LUjN4PAdBYfbcf0Z9TgQ9yj5xZsXPv+a12PfQUGDWWOF4dRoy4fk2yhMWoQ5X1ZHIehAh5sO4u4nxC1sY7Ugw=="],
 
     "@humanfs/core": ["@humanfs/core@0.19.2", "", { "dependencies": { "@humanfs/types": "^0.15.0" } }, "sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA=="],
 
